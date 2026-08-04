@@ -302,6 +302,22 @@ const navItems = [
       }
     });
 
+    // Scroll hide / reveal logic
+    let lastScrollY = window.scrollY;
+    function handleScroll() {
+      const currentScrollY = window.scrollY;
+      if (isOpen) return;
+
+      if (currentScrollY > 100 && currentScrollY > lastScrollY + 5) {
+        menu!.classList.add("-translate-y-36");
+      } else if (currentScrollY < lastScrollY - 5 || currentScrollY <= 50) {
+        menu!.classList.remove("-translate-y-36");
+      }
+      lastScrollY = currentScrollY;
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     // Theme Switcher Logic
     const themeBtns = Array.from(
       document.querySelectorAll("[data-theme-btn]")
