@@ -9,7 +9,7 @@
     <div
       class="ticker-item absolute inset-0 flex items-center gap-1 opacity-100 translate-y-0 blur-0 transition-all duration-500 ease-out"
     >
-      <span>Software Engineer</span>
+      <span class="truncate">Software Engineer</span>
     </div>
     <div
       class="ticker-item absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
@@ -19,7 +19,7 @@
         <span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping"
         ></span>
       </div>
-      <span class="translate-y-[0.5px]">Available for work</span>
+      <span class="translate-y-[0.5px] truncate">Available for work</span>
     </div>
     <div
       class="ticker-item absolute inset-0 flex items-center gap-1 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
@@ -29,7 +29,7 @@
           d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
         ></path></svg
       >
-      <span>Addis Ababa, Ethiopia</span>
+      <span class="truncate">Addis Ababa, Ethiopia</span>
     </div>
     <div
       class="ticker-item absolute inset-0 flex items-center gap-1 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
@@ -39,7 +39,7 @@
           d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
         ></path></svg
       >
-      <a href="mailto:dagim.astatkie@gmail.com" class="hover:underline"
+      <a href="mailto:dagim.astatkie@gmail.com" class="hover:underline truncate"
         >dagim.astatkie@gmail.com</a
       >
     </div>
@@ -51,7 +51,7 @@
           d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
         ></path></svg
       >
-      <span id="ticker-time-text" class="font-mono">Addis Ababa</span>
+      <span id="ticker-time-text" class="font-mono truncate">Addis Ababa</span>
     </div>
   </div>
 </div>
@@ -96,7 +96,12 @@
       const item = items[index];
       if (!item) return;
       // Reset position to "below" before animating in
-      item.classList.remove("opacity-0", "-translate-y-4", "blur-sm", "pointer-events-none");
+      item.classList.remove(
+        "opacity-0",
+        "-translate-y-4",
+        "blur-sm",
+        "pointer-events-none"
+      );
       item.classList.remove("translate-y-4");
       // Force a reflow so the browser registers the class removal before re-adding translate-y-4
       void (item as HTMLElement).offsetHeight;
@@ -114,7 +119,12 @@
       const item = items[index];
       if (!item) return;
       item.classList.remove("opacity-100", "translate-y-0", "blur-0");
-      item.classList.add("opacity-0", "-translate-y-4", "blur-sm", "pointer-events-none");
+      item.classList.add(
+        "opacity-0",
+        "-translate-y-4",
+        "blur-sm",
+        "pointer-events-none"
+      );
     }
 
     function tick() {

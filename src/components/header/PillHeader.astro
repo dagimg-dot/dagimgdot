@@ -2,7 +2,8 @@
 import StatusTicker from "./StatusTicker.astro";
 import { SITE } from "@consts";
 
-const avatarUrl = "https://res.cloudinary.com/drrfofxv2/image/upload/v1758456313/portfolio/better-hasura-history-1758456306-1.png";
+const avatarUrl =
+  "https://res.cloudinary.com/drrfofxv2/image/upload/v1758456313/portfolio/better-hasura-history-1758456306-1.png";
 const currentPath = Astro.url.pathname;
 
 const navItems = [
@@ -32,25 +33,27 @@ const navItems = [
 
 <div
   id="floating-pill-menu"
-  class="fixed top-8 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm rounded-lg ring-1 ring-black/10 dark:ring-white/10 bg-white/70 dark:bg-[#191514]/90 backdrop-blur-lg shadow-lg shadow-black/5 transition-all duration-500 ease-out sm:top-12 text-stone-800 dark:text-stone-100 overflow-hidden"
+  class="fixed top-5 sm:top-8 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-lg ring-1 ring-black/10 dark:ring-white/10 bg-white/70 dark:bg-[#191514]/90 backdrop-blur-lg shadow-lg shadow-black/5 transition-all duration-500 ease-out text-stone-800 dark:text-stone-100 overflow-hidden"
   role="presentation"
 >
   <!-- Collapsed Top Bar -->
   <div
     id="pill-header-bar"
-    class="flex items-center overflow-hidden p-2 cursor-pointer select-none"
+    class="flex items-center overflow-hidden p-1.5 sm:p-2 cursor-pointer select-none"
   >
     <img
       src={avatarUrl}
       alt={SITE.NAME}
-      class="size-12 shrink-0 rounded-md object-cover"
+      class="size-10 sm:size-12 shrink-0 rounded-md object-cover"
     />
     <div
       id="pill-header-content"
       class="flex w-full items-center justify-between pr-2 pl-2 gap-2 text-nowrap"
     >
       <div class="flex flex-col gap-1 min-w-0 flex-1">
-        <span class="font-bold text-sm leading-none">{SITE.NAME}</span>
+        <span class="font-bold text-xs sm:text-sm leading-none"
+          >{SITE.NAME}</span
+        >
         <StatusTicker />
       </div>
       <svg
@@ -60,12 +63,9 @@ const navItems = [
       >
       <div
         id="menu-kbd-badge"
-        class="shrink-0 flex items-center gap-1"
+        class="shrink-0 max-sm:hidden flex items-center gap-1"
       >
-        <kbd
-          id="kbd-modifier"
-          class="keycap"
-        >⌘</kbd>
+        <kbd id="kbd-modifier" class="keycap">⌘</kbd>
         <kbd class="keycap">K</kbd>
       </div>
     </div>
@@ -85,9 +85,10 @@ const navItems = [
     <div class="contents">
       {
         navItems.map((item) => {
-          const isActive = item.href === "/"
-            ? currentPath === "/"
-            : currentPath.startsWith(item.href);
+          const isActive =
+            item.href === "/"
+              ? currentPath === "/"
+              : currentPath.startsWith(item.href);
           return (
             <a
               href={item.href}
@@ -168,7 +169,9 @@ const navItems = [
     border: 1px solid #d1d5db;
     border-bottom: none;
     border-radius: 5px;
-    box-shadow: 0 3px 0 0 #d1d5db, 0 3px 0 1px #b8bcc4;
+    box-shadow:
+      0 3px 0 0 #d1d5db,
+      0 3px 0 1px #b8bcc4;
     user-select: none;
   }
 
@@ -176,7 +179,9 @@ const navItems = [
     color: #9ca3af;
     background-color: #2a2825;
     border-color: #4b4946;
-    box-shadow: 0 3px 0 0 #3a3835, 0 3px 0 1px #252320;
+    box-shadow:
+      0 3px 0 0 #3a3835,
+      0 3px 0 1px #252320;
   }
 
   #floating-pill-menu {
@@ -184,7 +189,8 @@ const navItems = [
   }
 
   #pill-header-content {
-    animation: pill-content-entry 0.5s 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    animation: pill-content-entry 0.5s 0.6s cubic-bezier(0.4, 0, 0.2, 1)
+      backwards;
   }
 
   @keyframes pill-entry {
@@ -201,7 +207,7 @@ const navItems = [
     100% {
       transform: translateX(-50%) scale(1);
       opacity: 1;
-      max-width: 384px;
+      max-width: min(384px, calc(100vw - 2rem));
     }
   }
 
@@ -243,14 +249,14 @@ const navItems = [
       if (isOpen) {
         menu!.classList.remove("max-w-sm", "shadow-lg");
         menu!.classList.add(
-          "max-w-[min(460px,calc(100vw-4rem))]",
+          "max-w-[min(460px,calc(100vw-2rem))]",
           "shadow-2xl",
           "dark:shadow-2xl/50"
         );
         // Animate open: slide down + fade in
         const fullHeight = dropdown!.scrollHeight;
         dropdown!.style.padding = "0 6px 6px 6px";
-        dropdown!.style.maxHeight = (fullHeight + 6) + "px";
+        dropdown!.style.maxHeight = fullHeight + 6 + "px";
         dropdown!.style.opacity = "1";
         dropdown!.style.pointerEvents = "auto";
         // Dispatch event for StatusTicker to pause
@@ -259,7 +265,7 @@ const navItems = [
         );
       } else {
         menu!.classList.remove(
-          "max-w-[min(460px,calc(100vw-4rem))]",
+          "max-w-[min(460px,calc(100vw-2rem))]",
           "shadow-2xl",
           "dark:shadow-2xl/50"
         );
@@ -269,7 +275,9 @@ const navItems = [
         dropdown!.style.opacity = "0";
         dropdown!.style.pointerEvents = "none";
         // Remove padding after transition ends so it doesn't bleed into pill height
-        setTimeout(() => { dropdown!.style.padding = "0"; }, 400);
+        setTimeout(() => {
+          dropdown!.style.padding = "0";
+        }, 400);
         // Dispatch event for StatusTicker to unpause
         document.dispatchEvent(
           new CustomEvent("pill-menu-toggle", { detail: { isOpen: false } })
@@ -277,8 +285,14 @@ const navItems = [
       }
     }
 
-    menu.addEventListener("mouseenter", () => !isTransitioning && toggleMenu(true));
-    menu.addEventListener("mouseleave", () => !isTransitioning && toggleMenu(false));
+    menu.addEventListener(
+      "mouseenter",
+      () => !isTransitioning && toggleMenu(true)
+    );
+    menu.addEventListener(
+      "mouseleave",
+      () => !isTransitioning && toggleMenu(false)
+    );
 
     bar.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -290,7 +304,9 @@ const navItems = [
         e.preventDefault();
         isTransitioning = true;
         toggleMenu();
-        setTimeout(() => { isTransitioning = false; }, 400);
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 400);
       } else if (e.key === "Escape" && isOpen) {
         toggleMenu(false);
       }
