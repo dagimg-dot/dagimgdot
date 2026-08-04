@@ -5,6 +5,13 @@
 html {
   overflow-y: scroll;
   color-scheme: light;
+  font-size: 17px;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 html.dark {
@@ -17,10 +24,19 @@ body {
 }
 
 body {
-  @apply font-sans antialiased;
+  @apply font-sans antialiased text-base;
   @apply flex flex-col;
   @apply bg-stone-100 dark:bg-stone-900;
-  @apply text-black/50 dark:text-white/75;
+  @apply text-black/60 dark:text-white/80;
+}
+
+a,
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.cursor-pointer {
+  cursor: alias !important;
 }
 
 header {
