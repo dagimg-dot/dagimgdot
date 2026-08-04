@@ -1,0 +1,46 @@
+---
+const telegramAvatarUrl = "/images/telegram-avatar.png";
+---
+
+<div
+  data-card-index="1"
+  class="social-card-content absolute top-0 left-0 hidden w-[275px] p-3.5 pb-4 flex flex-col gap-3"
+>
+  <div class="flex items-center gap-3">
+    <img
+      src={telegramAvatarUrl}
+      alt="Dagim G. Astatkie"
+      class="size-10 rounded-full object-cover border border-black/10 dark:border-white/15 shrink-0"
+    />
+    <div class="flex flex-col">
+      <span
+        class="font-semibold text-sm leading-tight text-black dark:text-white"
+        >Dagim G. Astatkie</span
+      >
+      <span class="text-[11px] font-mono text-black/50 dark:text-white/50"
+        >@aion_ue</span
+      >
+    </div>
+  </div>
+
+  <p class="text-xs text-black/70 dark:text-white/70 leading-relaxed font-sans">
+    Software Engineer solving my own problems
+  </p>
+
+  <div class="flex items-center justify-between pt-0.5">
+    <div
+      class="flex items-center gap-1.5 text-[11px] text-black/60 dark:text-white/60"
+    >
+      <span class="size-1.5 rounded-full bg-emerald-500"></span>
+      <span>Available</span>
+    </div>
+    <a
+      href="https://t.me/aion_ue"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="px-3 py-1 rounded-lg text-xs font-medium bg-sky-500 hover:bg-sky-400 text-white transition-colors shrink-0"
+    >
+      Message
+    </a>
+  </div>
+</div>

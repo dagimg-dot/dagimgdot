@@ -1,0 +1,44 @@
+---
+import { SITE } from "@consts";
+
+const targetEmail = SITE.EMAIL || "dagim.astatkie@gmail.com";
+---
+
+<button
+  id="copy-email-hero-btn"
+  type="button"
+  data-email={targetEmail}
+  class="squircle px-4 py-2 relative flex items-center justify-center rounded-lg text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-all active:scale-95 cursor-pointer shrink-0 shadow-xs"
+>
+  <span id="copy-email-hero-text">Copy my email</span>
+</button>
+
+<script>
+  function setupCopyEmailButton() {
+    const heroCopyBtn = document.getElementById("copy-email-hero-btn");
+    const heroCopyText = document.getElementById("copy-email-hero-text");
+    if (!heroCopyBtn || !heroCopyText) return;
+
+    let timeout: number | null = null;
+    heroCopyBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const email =
+        heroCopyBtn.getAttribute("data-email") || "dagim.astatkie@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        heroCopyText.textContent = "Copied!";
+        if (timeout) clearTimeout(timeout);
+        timeout = window.setTimeout(() => {
+          heroCopyText.textContent = "Copy my email";
+        }, 2500);
+      } catch (err) {
+        console.error("Failed to copy email:", err);
+        window.location.assign(`mailto:${email}`);
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", setupCopyEmailButton);
+  document.addEventListener("astro:page-load", setupCopyEmailButton);
+</script>

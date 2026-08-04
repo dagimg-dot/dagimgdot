@@ -1,0 +1,262 @@
+---
+import CopyEmailButton from "./social/CopyEmailButton.astro";
+import SocialIconsRow from "./social/SocialIconsRow.astro";
+import MyCornerCard from "./social/cards/MyCornerCard.astro";
+import TelegramCard from "./social/cards/TelegramCard.astro";
+import GithubCard from "./social/cards/GithubCard.astro";
+import LinkedinCard from "./social/cards/LinkedinCard.astro";
+---
+
+<div
+  class="social-hover-root relative inline-flex items-center gap-2 mt-8 mb-6"
+>
+  <CopyEmailButton />
+  <SocialIconsRow />
+
+  <div
+    id="social-popover"
+    class="social-popover absolute bottom-[calc(100%+0.625rem)] z-50 pointer-events-none opacity-0 shadow-2xl rounded-xl border border-black/10 dark:border-white/15 bg-stone-100/95 dark:bg-stone-900/95 backdrop-blur-xl overflow-hidden text-black dark:text-white"
+    style="left: 0px; width: 280px; height: 140px; transform: translateX(-50%);"
+  >
+    <div id="social-card-stage" class="relative w-full h-full overflow-hidden">
+      <MyCornerCard />
+      <TelegramCard />
+      <GithubCard />
+      <LinkedinCard />
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .social-card-content {
+    will-change: transform, opacity, filter;
+    transition:
+      transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-enter-right {
+    transform: translateX(140px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  .slide-enter-left {
+    transform: translateX(-140px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  .slide-active {
+    transform: translateX(0px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+
+  .slide-exit-right {
+    transform: translateX(140px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  .slide-exit-left {
+    transform: translateX(-140px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+</style>
+
+<script>
+  function setupSocialHover() {
+    const root = document.querySelector(
+      ".social-hover-root"
+    ) as HTMLElement | null;
+    const popover = document.getElementById(
+      "social-popover"
+    ) as HTMLElement | null;
+    const stage = document.getElementById(
+      "social-card-stage"
+    ) as HTMLElement | null;
+    if (!root || !popover || !stage) return;
+
+    const links = Array.from(
+      root.querySelectorAll(".social-link-item")
+    ) as HTMLElement[];
+    const cards = Array.from(
+      stage.querySelectorAll(".social-card-content")
+    ) as HTMLElement[];
+
+    let currentIndex: number | null = null;
+    let isOpen = false;
+    let hideTimeout: number | null = null;
+
+    function showCard(targetIndex: number, linkEl: HTMLElement) {
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+
+      const prevIndex = currentIndex;
+      const direction =
+        prevIndex !== null ? (targetIndex > prevIndex ? 1 : -1) : 0;
+      currentIndex = targetIndex;
+
+      const targetLeft = linkEl.offsetLeft + linkEl.offsetWidth / 2;
+
+      const activeCard = cards[targetIndex];
+      if (!activeCard) return;
+
+      activeCard.classList.remove("hidden");
+      activeCard.style.visibility = "hidden";
+
+      const targetWidth = activeCard.scrollWidth || activeCard.offsetWidth;
+      const targetHeight = activeCard.scrollHeight || activeCard.offsetHeight;
+
+      activeCard.style.visibility = "";
+
+      popover!.style.width = `${targetWidth}px`;
+      popover!.style.height = `${targetHeight}px`;
+
+      if (!isOpen) {
+        popover!.style.transition = "none";
+        popover!.style.left = `${targetLeft}px`;
+        popover!.classList.remove("opacity-0", "pointer-events-none");
+        popover!.classList.add("opacity-100", "pointer-events-auto");
+
+        void popover!.offsetHeight;
+        popover!.style.transition =
+          "left 300ms cubic-bezier(0.16,1,0.3,1), width 300ms cubic-bezier(0.16,1,0.3,1), height 300ms cubic-bezier(0.16,1,0.3,1), opacity 200ms ease";
+        isOpen = true;
+      } else {
+        popover!.style.left = `${targetLeft}px`;
+      }
+
+      cards.forEach((card, i) => {
+        if (i === targetIndex) {
+          card.classList.remove("hidden");
+          const incomingClass =
+            direction >= 0 ? "slide-enter-right" : "slide-enter-left";
+          card.classList.add(incomingClass);
+
+          requestAnimationFrame(() => {
+            card.classList.remove("slide-enter-right", "slide-enter-left");
+            card.classList.add("slide-active");
+          });
+        } else if (i === prevIndex) {
+          const outgoingClass =
+            direction >= 0 ? "slide-exit-left" : "slide-exit-right";
+          card.classList.remove("slide-active");
+          card.classList.add(outgoingClass);
+
+          setTimeout(() => {
+            if (currentIndex !== i) {
+              card.classList.add("hidden");
+              card.classList.remove("slide-exit-left", "slide-exit-right");
+            }
+          }, 300);
+        } else {
+          card.classList.add("hidden");
+          card.classList.remove(
+            "slide-active",
+            "slide-enter-right",
+            "slide-enter-left",
+            "slide-exit-left",
+            "slide-exit-right"
+          );
+        }
+      });
+    }
+
+    function hidePopover() {
+      hideTimeout = window.setTimeout(() => {
+        isOpen = false;
+        currentIndex = null;
+        popover!.classList.remove("opacity-100", "pointer-events-auto");
+        popover!.classList.add("opacity-0", "pointer-events-none");
+      }, 150);
+    }
+
+    links.forEach((link) => {
+      const idxStr = link.getAttribute("data-social-index");
+      if (idxStr === null) return;
+      const index = parseInt(idxStr, 10);
+
+      link.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        showCard(index, link);
+      });
+    });
+
+    root.addEventListener("mouseleave", () => {
+      hidePopover();
+    });
+
+    popover.addEventListener("pointerenter", () => {
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+    });
+
+    popover.addEventListener("mouseleave", () => {
+      hidePopover();
+    });
+
+    const graphContainer = document.getElementById("github-graph-container");
+    const squareTooltip = document.getElementById("github-square-tooltip");
+    const tooltipLabel = document.getElementById("github-tooltip-label");
+
+    if (graphContainer && squareTooltip && tooltipLabel) {
+      const dateFormatter = new Intl.DateTimeFormat("en-US", {
+        day: "numeric",
+        month: "long",
+      });
+
+      graphContainer.addEventListener("pointerover", (e) => {
+        const target = e.target as HTMLElement;
+        if (!target || !target.classList.contains("github-day-square")) return;
+
+        const dateStr = target.getAttribute("data-date");
+        const countStr = target.getAttribute("data-count");
+        if (!dateStr || countStr === null) {
+          squareTooltip.classList.remove("opacity-100");
+          squareTooltip.classList.add("opacity-0");
+          return;
+        }
+
+        const count = parseInt(countStr, 10);
+        const formattedDate = dateFormatter.format(
+          new Date(`${dateStr}T00:00:00Z`)
+        );
+        const labelText = `${count} contribution${count === 1 ? "" : "s"} · ${formattedDate}`;
+
+        tooltipLabel.textContent = labelText;
+
+        const squareLeft = target.offsetLeft + target.offsetWidth / 2;
+        const squareTop = target.offsetTop;
+
+        const containerWidth = graphContainer.offsetWidth;
+        const tooltipWidth = squareTooltip.offsetWidth || 90;
+
+        const boundedLeft = Math.min(
+          Math.max(squareLeft, tooltipWidth / 2),
+          containerWidth - tooltipWidth / 2
+        );
+
+        squareTooltip.style.left = `${boundedLeft}px`;
+        squareTooltip.style.top = `${squareTop}px`;
+        squareTooltip.classList.remove("opacity-0");
+        squareTooltip.classList.add("opacity-100");
+      });
+
+      graphContainer.addEventListener("pointerleave", () => {
+        squareTooltip.classList.remove("opacity-100");
+        squareTooltip.classList.add("opacity-0");
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", setupSocialHover);
+  document.addEventListener("astro:page-load", setupSocialHover);
+</script>

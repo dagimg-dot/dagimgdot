@@ -1,0 +1,54 @@
+---
+const linkedinAvatarUrl = "/images/linkedin-avatar.jpg";
+const linkedinCoverUrl = "/images/linkedin-cover.jpg";
+---
+
+<div
+  data-card-index="3"
+  class="social-card-content absolute top-0 left-0 hidden w-64 flex flex-col"
+>
+  <img
+    src={linkedinCoverUrl}
+    alt="LinkedIn Cover"
+    class="h-16 w-full object-cover shrink-0"
+  />
+  <div
+    class="absolute left-3 top-16 -translate-y-1/2 bg-stone-100 dark:bg-stone-900 rounded-full p-0.5 shadow-md z-10"
+  >
+    <img
+      src={linkedinAvatarUrl}
+      alt="Dagim G. Astatkie"
+      class="size-14 rounded-full object-cover shrink-0"
+    />
+  </div>
+  <div class="flex flex-col gap-1 p-3 pt-8 w-full">
+    <div
+      class="text-sm font-medium text-black dark:text-white flex items-center gap-1 leading-tight"
+    >
+      Dagim G. Astatkie
+      <svg
+        class="size-4 text-black/50 dark:text-white/50 fill-current inline -translate-y-0.5"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"
+        ></path>
+      </svg>
+    </div>
+    <div class="mt-1 flex items-end justify-between gap-2 w-full">
+      <p
+        class="text-xs text-black/50 dark:text-white/50 font-sans leading-tight"
+      >
+        Software Engineer<br />Addis Ababa, Ethiopia
+      </p>
+      <a
+        href="https://www.linkedin.com/in/dagim-astatkie-1743a1239"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="h-fit shrink-0 rounded-full bg-[#0A66C2] dark:bg-[#71B7FB] text-white dark:text-black px-3 py-1 text-xs font-medium transition-[filter] hover:brightness-110"
+      >
+        Connect
+      </a>
+    </div>
+  </div>
+</div>

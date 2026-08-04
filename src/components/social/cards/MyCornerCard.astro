@@ -1,0 +1,46 @@
+---
+const channelAvatarUrl = "/images/channel-avatar.png";
+---
+
+<div
+  data-card-index="0"
+  class="social-card-content absolute top-0 left-0 hidden w-[280px] p-3.5 pb-4 flex flex-col gap-3"
+>
+  <div class="flex items-center gap-2.5">
+    <img
+      src={channelAvatarUrl}
+      alt="myCorner"
+      class="size-10 rounded-full object-cover border border-black/10 dark:border-white/15 shrink-0"
+    />
+    <div class="flex flex-col">
+      <span
+        class="font-semibold text-sm leading-tight text-black dark:text-white"
+        >myCorner</span
+      >
+      <span class="text-[11px] font-mono text-black/50 dark:text-white/50"
+        >@jdsteps</span
+      >
+    </div>
+  </div>
+
+  <p class="text-xs text-black/70 dark:text-white/70 leading-relaxed font-sans">
+    My, a human, corner of things on myCorner. Trying to learn not to teach
+  </p>
+
+  <div class="flex items-center justify-between pt-0.5">
+    <div
+      class="flex items-center gap-1.5 text-[11px] text-black/50 dark:text-white/50"
+    >
+      <span class="size-1.5 rounded-full bg-indigo-500"></span>
+      <span>Channel</span>
+    </div>
+    <a
+      href="https://t.me/jdsteps"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="px-3 py-1 rounded-lg text-xs font-medium bg-black dark:bg-white text-white dark:text-black hover:opacity-85 transition-opacity"
+    >
+      Join Channel
+    </a>
+  </div>
+</div>

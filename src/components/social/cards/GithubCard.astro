@@ -1,0 +1,114 @@
+---
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
+let githubTotal = 0;
+let githubWeeks: (ContributionDay | undefined)[][] = [];
+
+try {
+  const response = await fetch(
+    "https://github-contributions-api.jogruber.de/v4/dagimg-dot?y=last"
+  );
+  if (response.ok) {
+    const data = await response.json();
+    githubTotal = data.total?.lastYear ?? 0;
+    const days = (data.contributions || []) as ContributionDay[];
+
+    if (days.length > 0) {
+      const startDate = new Date(`${days[0].date}T00:00:00Z`);
+      const weeks: (ContributionDay | undefined)[][] = [];
+      let week: (ContributionDay | undefined)[] = Array.from({
+        length: startDate.getUTCDay(),
+      });
+
+      days.forEach((day) => {
+        week.push(day);
+        if (week.length === 7) {
+          weeks.push(week);
+          week = [];
+        }
+      });
+      if (week.length > 0) {
+        weeks.push([
+          ...week,
+          ...Array.from<undefined>({ length: 7 - week.length }),
+        ]);
+      }
+      githubWeeks = weeks;
+    }
+  }
+} catch (error) {
+  console.warn("Failed to fetch live GitHub contributions:", error);
+}
+
+const levelColors = [
+  "bg-black/10 dark:bg-white/10",
+  "bg-emerald-600/30 dark:bg-emerald-400/30",
+  "bg-emerald-600/55 dark:bg-emerald-400/55",
+  "bg-emerald-600/80 dark:bg-emerald-400/80",
+  "bg-emerald-600 dark:bg-emerald-400",
+];
+---
+
+<div
+  data-card-index="2"
+  class="social-card-content absolute top-0 left-0 hidden w-[356px] p-3.5 pb-4 flex flex-col gap-3"
+>
+  <div class="flex items-center gap-3">
+    <div class="relative shrink-0">
+      <img
+        src="https://github.com/dagimg-dot.png"
+        alt="dagimg-dot"
+        class="size-9 rounded-full border border-black/10 dark:border-white/15"
+      />
+      <div
+        class="absolute -right-1 -bottom-1 size-4 bg-stone-100 dark:bg-stone-900 ring-1 ring-black/10 dark:ring-white/20 rounded-full flex items-center justify-center text-[9px]"
+      >
+        🎧
+      </div>
+    </div>
+    <div class="flex flex-col">
+      <span
+        class="font-semibold text-sm leading-none text-black dark:text-white"
+        >dagimg-dot</span
+      >
+      <p class="text-xs text-black/50 dark:text-white/50 font-sans mt-0.5">
+        {
+          githubTotal > 0
+            ? `${githubTotal} contributions in last year`
+            : "github.com"
+        }
+      </p>
+    </div>
+  </div>
+
+  <div id="github-graph-container" class="relative w-full pt-1 pb-0.5">
+    <div
+      class="grid grid-flow-col grid-rows-7 gap-[1.5px] w-full"
+      style={`grid-template-columns: repeat(${githubWeeks.length}, minmax(0, 1fr));`}
+    >
+      {
+        githubWeeks.map((week) =>
+          week.map((day) => (
+            <div
+              class={`github-day-square aspect-square w-full rounded-[1.5px] cursor-pointer ${day ? levelColors[day.level] : "bg-transparent"}`}
+              data-date={day?.date}
+              data-count={day?.count}
+            />
+          ))
+        )
+      }
+    </div>
+
+    <div
+      id="github-square-tooltip"
+      class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-[calc(100%+0.25rem)] bg-stone-900 dark:bg-stone-950 text-stone-100 px-1.5 py-0.5 text-[9px] font-sans rounded shadow-md opacity-0 transition-opacity duration-150 whitespace-nowrap border border-white/10"
+      style="left: 0px; top: 0px;"
+    >
+      <span id="github-tooltip-label"></span>
+    </div>
+  </div>
+</div>
