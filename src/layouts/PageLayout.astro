@@ -1,6 +1,6 @@
 ---
 import Head from "@components/Head.astro";
-import Header from "@components/Header.astro";
+import PillHeader from "@components/header/PillHeader.astro";
 import Footer from "@components/Footer.astro";
 import { SITE } from "@consts";
 
@@ -18,8 +18,8 @@ const { title, description } = Astro.props;
     <Head title={`${title} | ${SITE.NAME}`} description={description} />
   </head>
   <body>
-    <Header />
-    <main>
+    <PillHeader />
+    <main class="pt-[148px] sm:pt-[180px]">
       <slot />
     </main>
     <Footer />
