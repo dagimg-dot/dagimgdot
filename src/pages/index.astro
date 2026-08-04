@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 import { dateRange } from "@lib/utils";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
@@ -45,18 +44,8 @@ const work = allwork;
           class="text-xl waving-hand">👋🏻</span
         >
       </h4>
-      <div class="profile-image-container">
-        <Image
-          src="https://res.cloudinary.com/drrfofxv2/image/upload/v1758456313/portfolio/better-hasura-history-1758456306-1.png"
-          alt="Dagim G. Astatkie"
-          class="profile-image"
-          width={80}
-          height={80}
-          loading="eager"
-        />
-      </div>
     </div>
-    <div class="space-y-16">
+    <div class="space-y-16 mt-6">
       <section>
         <article class="space-y-4">
           <p class="animate">
