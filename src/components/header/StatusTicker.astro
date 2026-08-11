@@ -71,7 +71,6 @@
     let isTransitioning = false;
     const timeTextEl = document.getElementById("ticker-time-text");
 
-    // Listen for pill-menu-toggle event to pause/unpause
     document.addEventListener("pill-menu-toggle", ((e: CustomEvent) => {
       isPaused = e.detail?.isOpen === true;
     }) as EventListener);
@@ -95,7 +94,6 @@
     function showItem(index: number) {
       const item = items[index];
       if (!item) return;
-      // Reset position to "below" before animating in
       item.classList.remove(
         "opacity-0",
         "-translate-y-4",
@@ -103,10 +101,8 @@
         "pointer-events-none"
       );
       item.classList.remove("translate-y-4");
-      // Force a reflow so the browser registers the class removal before re-adding translate-y-4
       void (item as HTMLElement).offsetHeight;
       item.classList.add("translate-y-4");
-      // Next frame: animate in
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           item.classList.remove("translate-y-4");
@@ -134,13 +130,10 @@
       const prevIndex = currentIndex;
       currentIndex = (currentIndex + 1) % items.length;
 
-      // Step 1: exit the current item
       hideItem(prevIndex);
 
-      // Step 2: after exit animation finishes (500ms), bring in the next
       setTimeout(() => {
         showItem(currentIndex);
-        // Allow next tick after entrance animation finishes (500ms)
         setTimeout(() => {
           isTransitioning = false;
         }, 500);

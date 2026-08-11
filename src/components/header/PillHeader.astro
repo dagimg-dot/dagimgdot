@@ -36,7 +36,6 @@ const navItems = [
   class="fixed top-5 sm:top-8 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-lg ring-1 ring-black/10 dark:ring-white/10 bg-white/70 dark:bg-[#191514]/90 backdrop-blur-lg shadow-lg shadow-black/5 transition-all duration-500 ease-out text-stone-800 dark:text-stone-100 overflow-hidden"
   role="presentation"
 >
-  <!-- Collapsed Top Bar -->
   <div
     id="pill-header-bar"
     class="flex items-center overflow-hidden p-1.5 sm:p-2 cursor-pointer select-none"
@@ -71,14 +70,12 @@ const navItems = [
     </div>
   </div>
 
-  <!-- Expanded Dropdown Menu -->
   <div
     id="pill-dropdown-content"
     class="relative overflow-hidden"
     style="max-height: 0; opacity: 0; pointer-events: none; display: flex; flex-direction: column; transition: max-height 400ms cubic-bezier(0.33, 1, 0.68, 1), opacity 300ms cubic-bezier(0.33, 1, 0.68, 1);"
   >
     <div class="flex flex-col gap-1.5 p-1.5 pt-0">
-      <!-- Navigation Pages Section -->
       <hr class="border-black/10 dark:border-white/10 -mx-1.5" />
       <span class="text-stone-500 dark:text-stone-400 pt-1 pl-2 text-sm"
         >Sections</span
@@ -109,7 +106,6 @@ const navItems = [
         }
       </div>
 
-      <!-- Theme Switcher Grid Section -->
       <hr class="border-black/10 dark:border-white/10 -mx-1.5" />
       <span class="text-stone-500 dark:text-stone-400 pt-1 pl-2 text-sm"
         >Theme</span
@@ -239,7 +235,6 @@ const navItems = [
     const kbdModifier = document.getElementById("kbd-modifier");
     if (!menu || !bar || !dropdown) return;
 
-    // Skip entrance animation during client-side page transitions
     if ((window as any).__pillHasAnimated) {
       menu.classList.add("has-animated");
       const content = document.getElementById("pill-header-content");
@@ -264,12 +259,10 @@ const navItems = [
           "shadow-2xl",
           "dark:shadow-2xl/50"
         );
-        // Animate open: slide down + fade in
         const fullHeight = dropdown!.scrollHeight;
         dropdown!.style.maxHeight = fullHeight + "px";
         dropdown!.style.opacity = "1";
         dropdown!.style.pointerEvents = "auto";
-        // Dispatch event for StatusTicker to pause
         document.dispatchEvent(
           new CustomEvent("pill-menu-toggle", { detail: { isOpen: true } })
         );
@@ -280,11 +273,9 @@ const navItems = [
           "dark:shadow-2xl/50"
         );
         menu!.classList.add("max-w-sm", "shadow-lg");
-        // Animate close: slide up + fade out (same 400ms)
         dropdown!.style.maxHeight = "0";
         dropdown!.style.opacity = "0";
         dropdown!.style.pointerEvents = "none";
-        // Dispatch event for StatusTicker to unpause
         document.dispatchEvent(
           new CustomEvent("pill-menu-toggle", { detail: { isOpen: false } })
         );
