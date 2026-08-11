@@ -282,14 +282,17 @@ const navItems = [
       }
     }
 
-    menu.addEventListener(
-      "mouseenter",
-      () => !isTransitioning && toggleMenu(true)
-    );
-    menu.addEventListener(
-      "mouseleave",
-      () => !isTransitioning && toggleMenu(false)
-    );
+    const isHoverable = window.matchMedia("(hover: hover)").matches;
+    if (isHoverable) {
+      menu.addEventListener(
+        "mouseenter",
+        () => !isTransitioning && toggleMenu(true)
+      );
+      menu.addEventListener(
+        "mouseleave",
+        () => !isTransitioning && toggleMenu(false)
+      );
+    }
 
     bar.addEventListener("click", (e) => {
       e.stopPropagation();
