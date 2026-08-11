@@ -184,11 +184,11 @@ const navItems = [
       0 3px 0 1px #252320;
   }
 
-  #floating-pill-menu {
+  #floating-pill-menu:not(.has-animated) {
     animation: pill-entry 0.6s 0.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
 
-  #pill-header-content {
+  #pill-header-content:not(.has-animated) {
     animation: pill-content-entry 0.5s 0.6s cubic-bezier(0.4, 0, 0.2, 1)
       backwards;
   }
@@ -236,6 +236,15 @@ const navItems = [
     ) as HTMLElement | null;
     const kbdModifier = document.getElementById("kbd-modifier");
     if (!menu || !bar || !dropdown) return;
+
+    // Skip entrance animation during client-side page transitions
+    if ((window as any).__pillHasAnimated) {
+      menu.classList.add("has-animated");
+      const content = document.getElementById("pill-header-content");
+      if (content) content.classList.add("has-animated");
+    } else {
+      (window as any).__pillHasAnimated = true;
+    }
 
     let isOpen = false;
     let isTransitioning = false;
