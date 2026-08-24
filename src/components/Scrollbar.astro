@@ -1,0 +1,27 @@
+---
+import "../styles/scrollbar.css";
+---
+
+<div id="cool-scrollbar-container" aria-hidden="true"></div>
+
+<script>
+  import {
+    initScrollbar,
+    destroyScrollbar,
+  } from "./scrollbar/ScrollbarController";
+
+  // Initial setup on standard page load
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollbar);
+  } else {
+    initScrollbar();
+  }
+
+  // Lifecycle support for Astro ClientRouter transitions
+  document.addEventListener("astro:page-load", () => {
+    destroyScrollbar();
+    initScrollbar();
+  });
+
+  document.addEventListener("astro:before-swap", destroyScrollbar);
+</script>
