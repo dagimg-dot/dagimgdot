@@ -8,35 +8,71 @@ const targetEmail = SITE.EMAIL || "dagim.astatkie@gmail.com";
   id="copy-email-hero-btn"
   type="button"
   data-email={targetEmail}
-  class="squircle px-4 py-2 relative flex items-center justify-center rounded-lg text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:bg-black/90 dark:hover:bg-white/90 transition-all active:scale-95 cursor-pointer shrink-0 shadow-xs"
+  class="group relative inline-flex h-9 items-center justify-center overflow-hidden rounded-lg bg-black px-4 py-2 text-sm font-medium text-white shadow-xs transition-all duration-300 hover:bg-black/90 active:scale-95 dark:bg-white dark:text-black dark:hover:bg-white/90 cursor-pointer shrink-0"
+  aria-label="Copy email address"
 >
-  <span id="copy-email-hero-text">Copy my email</span>
+  <span
+    id="copy-email-idle"
+    class="flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[copied=true]:-translate-y-full group-data-[copied=true]:opacity-0 select-none"
+  >
+    <span>Copy my email</span>
+  </span>
+
+  <span
+    id="copy-email-success"
+    class="absolute inset-0 flex items-center justify-center gap-2 translate-y-full opacity-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[copied=true]:translate-y-0 group-data-[copied=true]:opacity-100 font-medium select-none"
+  >
+    <svg
+      class="size-4 shrink-0 checkmark-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <polyline points="20 6 9 17 4 12" class="checkmark-path"></polyline>
+    </svg>
+    <span>Copied!</span>
+  </span>
 </button>
+
+<style>
+  .checkmark-path {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    transition: stroke-dashoffset 0ms;
+  }
+
+  [data-copied="true"] .checkmark-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 300ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+  }
+</style>
 
 <script>
   function setupCopyEmailButton() {
     const heroCopyBtn = document.getElementById("copy-email-hero-btn");
-    const heroCopyText = document.getElementById("copy-email-hero-text");
-    if (!heroCopyBtn || !heroCopyText) return;
+    if (!heroCopyBtn) return;
 
     let timeout: number | null = null;
-    heroCopyBtn.addEventListener("click", async (e) => {
+    heroCopyBtn.onclick = async (e) => {
       e.preventDefault();
       e.stopPropagation();
       const email =
         heroCopyBtn.getAttribute("data-email") || "dagim.astatkie@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        heroCopyText.textContent = "Copied!";
+        heroCopyBtn.setAttribute("data-copied", "true");
         if (timeout) clearTimeout(timeout);
         timeout = window.setTimeout(() => {
-          heroCopyText.textContent = "Copy my email";
-        }, 2500);
+          heroCopyBtn.removeAttribute("data-copied");
+        }, 2200);
       } catch (err) {
         console.error("Failed to copy email:", err);
         window.location.assign(`mailto:${email}`);
       }
-    });
+    };
   }
 
   document.addEventListener("DOMContentLoaded", setupCopyEmailButton);
