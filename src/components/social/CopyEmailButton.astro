@@ -51,6 +51,35 @@ const targetEmail = SITE.EMAIL || "dagim.astatkie@gmail.com";
 </style>
 
 <script>
+  async function copyToClipboard(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall back to execCommand
+      }
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-999999px";
+      textarea.style.top = "-999999px";
+      textarea.setAttribute("readonly", "");
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return success;
+    } catch {
+      return false;
+    }
+  }
+
   function setupCopyEmailButton() {
     const heroCopyBtn = document.getElementById("copy-email-hero-btn");
     if (!heroCopyBtn) return;
@@ -61,16 +90,13 @@ const targetEmail = SITE.EMAIL || "dagim.astatkie@gmail.com";
       e.stopPropagation();
       const email =
         heroCopyBtn.getAttribute("data-email") || "dagim.astatkie@gmail.com";
-      try {
-        await navigator.clipboard.writeText(email);
+      const copied = await copyToClipboard(email);
+      if (copied) {
         heroCopyBtn.setAttribute("data-copied", "true");
         if (timeout) clearTimeout(timeout);
         timeout = window.setTimeout(() => {
           heroCopyBtn.removeAttribute("data-copied");
         }, 2200);
-      } catch (err) {
-        console.error("Failed to copy email:", err);
-        window.location.assign(`mailto:${email}`);
       }
     };
   }
