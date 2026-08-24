@@ -169,7 +169,6 @@ export class ScrollbarController {
   private mount() {
     this.updateColorsFromTheme();
 
-    // Create SVG element
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", "scrollbar");
@@ -490,7 +489,6 @@ export class ScrollbarController {
     placeHitAreas();
     kick();
 
-    // Resize observer
     this.resizeObserver = new ResizeObserver(() => {
       if (!this.svg) return;
       poses = getPoses(this.svg.getBoundingClientRect(), geometry);
@@ -499,7 +497,6 @@ export class ScrollbarController {
     });
     this.resizeObserver.observe(this.svg);
 
-    // Theme mutation observer (observes class attribute on <html>)
     this.themeObserver = new MutationObserver(() => {
       this.updateColorsFromTheme();
       applyHoverColors();
@@ -509,7 +506,6 @@ export class ScrollbarController {
       attributeFilter: ["class"],
     });
 
-    // Hit area hover listeners
     this.hitElements.forEach((el, i) => {
       const enter = () => {
         if (!canHover.matches) return;
@@ -529,7 +525,6 @@ export class ScrollbarController {
       });
     });
 
-    // Arrow hit hover listener
     if (this.arrowHit) {
       const arrowEnter = () => {
         if (!canHover.matches) return;

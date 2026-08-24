@@ -41,7 +41,6 @@ html.dark {
   }
 }
 
-/* Hit areas */
 .scrollbar .hit-area {
   fill: transparent;
   pointer-events: none;

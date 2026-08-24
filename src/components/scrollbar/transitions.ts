@@ -1,6 +1,5 @@
 import type { EaseTransitionConfig } from "./types";
 
-// Bezier control points for easing
 export const EASE_OUT_CUBIC: [number, number, number, number] = [
   0.33, 1, 0.68, 1,
 ];
@@ -18,7 +17,6 @@ export interface ResolvedTransition {
 export const lerp = (a: number, b: number, t: number): number =>
   a + (b - a) * t;
 
-// Cubic bezier curve solver
 export const cubicBezier = (
   x1: number,
   y1: number,

@@ -18,7 +18,6 @@ export const POSE_ORDER: readonly ScrollbarState[] = [
   "tracking",
 ] as const;
 
-// Draw line as merge of short collinear lines
 export const linePieces = (
   x: number,
   top: number,
@@ -32,7 +31,6 @@ export const linePieces = (
   );
 };
 
-// Draw dotted line (split step)
 export const dotPieces = (
   x: number,
   top: number,
@@ -55,7 +53,6 @@ export const getPoses = (
   const idleTipMarginBottom =
     geometry.idleTipMarginBottom ?? DEFAULT_IDLE_TIP_MARGIN_BOTTOM;
 
-  // Adapt margin and arrow scale on smaller screens
   const effectiveMarginRight = isMobile ? 8 : axisMarginRight;
   const effectiveIdleTipMarginBottom = isMobile ? 24 : idleTipMarginBottom;
   const effectiveArrowLength = isMobile ? 20 : geometry.arrowLength;
@@ -64,7 +61,6 @@ export const getPoses = (
   const verticalAxis = width - effectiveMarginRight;
   const bottomY = height - effectiveIdleTipMarginBottom;
 
-  // On smaller viewport heights, adjust lineLength to fit comfortably
   const maxLineLength = Math.min(
     geometry.lineLength,
     Math.max(120, height - (isMobile ? 120 : 160))

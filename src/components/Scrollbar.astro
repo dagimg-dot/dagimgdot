@@ -10,14 +10,12 @@ import "../styles/scrollbar.css";
     destroyScrollbar,
   } from "./scrollbar/ScrollbarController";
 
-  // Initial setup on standard page load
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initScrollbar);
   } else {
     initScrollbar();
   }
 
-  // Lifecycle support for Astro ClientRouter transitions
   document.addEventListener("astro:page-load", () => {
     destroyScrollbar();
     initScrollbar();
