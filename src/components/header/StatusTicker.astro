@@ -5,61 +5,141 @@
 <div
   class="status-ticker-root relative w-full h-4 overflow-hidden text-xs text-stone-500 dark:text-stone-400 font-sans"
 >
-  <div id="status-ticker-items" class="relative w-full h-full">
+  <div
+    id="status-ticker-items"
+    class="status-ticker-items relative w-full h-full"
+  >
     <div
-      class="ticker-item absolute inset-0 flex items-center gap-1 opacity-100 translate-y-0 blur-0 transition-all duration-500 ease-out"
+      class="ticker-item absolute inset-0 flex items-center gap-1.5"
+      data-state="active"
     >
-      <span class="truncate">Software Engineer</span>
+      <span class="truncate leading-none">Software Engineer</span>
     </div>
     <div
-      class="ticker-item absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
+      class="ticker-item absolute inset-0 flex items-center gap-1.5"
+      data-state="next"
     >
-      <div class="relative size-1.5 shrink-0 mt-px">
-        <span class="absolute inset-0 rounded-full bg-emerald-500"></span>
-        <span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping"
-        ></span>
-      </div>
-      <span class="translate-y-[0.5px] truncate">Available for work</span>
+      <svg
+        class="size-3.5 shrink-0"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="7" cy="7" r="2.5" class="fill-emerald-500" opacity="0.75">
+          <animate
+            attributeName="r"
+            values="2.5; 5.8; 5.8"
+            dur="2s"
+            repeatCount="indefinite"
+            keyTimes="0; 0.7; 1"></animate>
+          <animate
+            attributeName="opacity"
+            values="0.75; 0; 0"
+            dur="2s"
+            repeatCount="indefinite"
+            keyTimes="0; 0.7; 1"></animate>
+        </circle>
+        <circle cx="7" cy="7" r="2.5" class="fill-emerald-500"></circle>
+      </svg>
+      <span class="truncate leading-none">Available for work</span>
     </div>
     <div
-      class="ticker-item absolute inset-0 flex items-center gap-1 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
+      class="ticker-item absolute inset-0 flex items-center gap-1.5"
+      data-state="next"
     >
-      <svg class="size-4 fill-current shrink-0" viewBox="0 0 24 24"
+      <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24"
         ><path
           d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
         ></path></svg
       >
-      <span class="truncate">Addis Ababa, Ethiopia</span>
+      <span class="truncate leading-none">Addis Ababa, Ethiopia</span>
     </div>
     <div
-      class="ticker-item absolute inset-0 flex items-center gap-1 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
+      class="ticker-item absolute inset-0 flex items-center gap-1.5"
+      data-state="next"
     >
-      <svg class="size-4 fill-current shrink-0" viewBox="0 0 24 24"
+      <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24"
         ><path
           d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
         ></path></svg
       >
-      <a href="mailto:dagim.astatkie@gmail.com" class="hover:underline truncate"
+      <a
+        href="mailto:dagim.astatkie@gmail.com"
+        class="hover:underline truncate leading-none"
         >dagim.astatkie@gmail.com</a
       >
     </div>
     <div
-      class="ticker-item absolute inset-0 flex items-center gap-1 opacity-0 translate-y-4 blur-sm pointer-events-none transition-all duration-500 ease-out"
+      class="ticker-item absolute inset-0 flex items-center gap-1.5"
+      data-state="next"
     >
-      <svg class="size-4 fill-current shrink-0" viewBox="0 0 24 24"
+      <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24"
         ><path
-          d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
+          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.1.8-1.3-4.5-2.7V7z"
         ></path></svg
       >
-      <span id="ticker-time-text" class="font-mono truncate">Addis Ababa</span>
+      <span id="ticker-time-text" class="truncate leading-none"
+        >Addis Ababa</span
+      >
     </div>
   </div>
 </div>
 
+<style>
+  .status-ticker-root {
+    perspective: 320px;
+    perspective-origin: center center;
+  }
+
+  .status-ticker-items {
+    transform-style: preserve-3d;
+  }
+
+  .ticker-item {
+    transform-origin: 50% 50% -8px;
+    backface-visibility: hidden;
+    will-change: transform, opacity, filter;
+    transition:
+      transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 950ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ticker-item.no-transition {
+    transition: none !important;
+  }
+
+  .ticker-item[data-state="active"] {
+    transform: rotateX(0deg) translateY(0) translateZ(0);
+    opacity: 1;
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+
+  .ticker-item[data-state="next"] {
+    transform: rotateX(-85deg) translateY(4px) translateZ(0);
+    opacity: 0;
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+
+  .ticker-item[data-state="prev"] {
+    transform: rotateX(85deg) translateY(-4px) translateZ(0);
+    opacity: 0;
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+</style>
+
 <script>
   function setupStatusTicker() {
-    const root = document.querySelector(".status-ticker-root");
+    const root = document.querySelector(
+      ".status-ticker-root"
+    ) as HTMLElement | null;
     if (!root) return;
+
+    if (root.dataset.initialized) return;
+    root.dataset.initialized = "true";
 
     const items = Array.from(
       root.querySelectorAll(".ticker-item")
@@ -91,38 +171,6 @@
       }
     }
 
-    function showItem(index: number) {
-      const item = items[index];
-      if (!item) return;
-      item.classList.remove(
-        "opacity-0",
-        "-translate-y-4",
-        "blur-sm",
-        "pointer-events-none"
-      );
-      item.classList.remove("translate-y-4");
-      void (item as HTMLElement).offsetHeight;
-      item.classList.add("translate-y-4");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          item.classList.remove("translate-y-4");
-          item.classList.add("opacity-100", "translate-y-0", "blur-0");
-        });
-      });
-    }
-
-    function hideItem(index: number) {
-      const item = items[index];
-      if (!item) return;
-      item.classList.remove("opacity-100", "translate-y-0", "blur-0");
-      item.classList.add(
-        "opacity-0",
-        "-translate-y-4",
-        "blur-sm",
-        "pointer-events-none"
-      );
-    }
-
     function tick() {
       if (document.hidden || isPaused || isTransitioning) return;
       isTransitioning = true;
@@ -130,19 +178,29 @@
       const prevIndex = currentIndex;
       currentIndex = (currentIndex + 1) % items.length;
 
-      hideItem(prevIndex);
+      const prevItem = items[prevIndex];
+      const nextItem = items[currentIndex];
+
+      if (!prevItem || !nextItem) {
+        isTransitioning = false;
+        return;
+      }
+
+      prevItem.setAttribute("data-state", "prev");
+      nextItem.setAttribute("data-state", "active");
 
       setTimeout(() => {
-        showItem(currentIndex);
-        setTimeout(() => {
-          isTransitioning = false;
-        }, 500);
-      }, 300);
+        prevItem.classList.add("no-transition");
+        prevItem.setAttribute("data-state", "next");
+        void prevItem.offsetHeight;
+        prevItem.classList.remove("no-transition");
+        isTransitioning = false;
+      }, 1100);
     }
 
     updateTime();
     setInterval(updateTime, 30000);
-    setInterval(tick, 4000);
+    setInterval(tick, 5500);
   }
 
   document.addEventListener("DOMContentLoaded", setupStatusTicker);
