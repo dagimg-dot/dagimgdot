@@ -1,17 +1,17 @@
 ---
-builtWith: GTK4, Python
+builtWith: Rust, GPUI
 date: Apr 11 2025
-description: A minimal keyboard driven note application
+description: A minimal, keyboard-driven note taking app
 images:
-  - https://res.cloudinary.com/drrfofxv2/image/upload/v1746200044/portfolio/noty-1746200003-1.gif
-  - https://res.cloudinary.com/drrfofxv2/image/upload/v1744387023/portfolio/noty-1744387020-3.png
-  - https://res.cloudinary.com/drrfofxv2/image/upload/v1744387021/portfolio/noty-1744387020-1.png
-  - https://res.cloudinary.com/drrfofxv2/image/upload/v1744387022/portfolio/noty-1744387020-2.png
-repoURL: https://github.com/dagimg-dot/noty
+  - https://raw.githubusercontent.com/dagimg-dot/Noty/main/data/screenshots/editor.png
+  - https://raw.githubusercontent.com/dagimg-dot/Noty/main/data/screenshots/search.png
+repoURL: https://github.com/dagimg-dot/Noty
 title: Noty
 ---
 
-Noty is a minimal keyboard driven note application for GNOME. It is built with GTK4 and Python.
+Noty is a minimal, keyboard-driven note taking app. Type to find a note, press Enter to open it, or to create it when nothing matches. Notes are plain Markdown files in a folder you choose, saved as you type.
+
+It started as a GTK4 and Python app for GNOME and has since been rewritten in Rust with [GPUI](https://www.gpui.rs), so it now runs on Linux, macOS and Windows.
 
 ### Why Noty ?
 
@@ -21,7 +21,8 @@ Many of them need you to save the notes, or ask you to save it when closing the 
 
 ### Key Features
 
-- Minimalistic design
-- Keyboard driven
-- Easy to use
-- External modification notifications
+- Search-first: one box to find, open or create a note
+- Fully keyboard driven, with line moving and duplicating, rename, delete and text size shortcuts
+- Plain Markdown files in any folder, saved automatically and reloaded when changed on disk
+- Themes including Adwaita, Catppuccin, Nord, Tokyo Night and Vesper, plus custom themes in the Vicinae TOML format
+- Cross-platform: Linux, macOS and Windows
