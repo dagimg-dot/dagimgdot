@@ -2,18 +2,15 @@
 company: "Codelight Software Engineering"
 companyWebsite: "https://codelightsoftware.com"
 role: "Full Stack Engineer Intern"
-description: "Designed database schemas, APIs, and CMS for a livestock tracking platform with NFC hardware integration."
+description: "Built admin dashboards for a livestock tracking and cattle insurance platform."
 dateStart: "May 2024"
-dateEnd: "Sep 2024"
+dateEnd: "Aug 2024"
 ---
 
-CodeLight Software Engineering is a rapidly expanding provider of innovative software solutions in Ethiopia. During my internship, I worked on a **digital livestock tracking platform** with NFC hardware tags for cattle identification and a full cattle insurance management system.
+CodeLight Software Engineering is a software company in Addis Ababa. During my 12-week university internship, I worked on a **digital livestock tracking and cattle insurance platform**.
 
 **Projects & Contributions:**
 
-- Designed the database schema, REST/GraphQL APIs, and administrative CMS for cattle tracking, insurance policies, and claims processing
-- Built an admin dashboard for managing customer records and insurance policy data
-- Developed a **TypeScript automation script** for database-to-database migration, reducing manual data entry errors
-- Integrated NFC hardware tags for real-time cattle identification and tracking
-
-**Outcome:** Promoted to a full-time remote Full Stack Engineer position due to consistent delivery and technical growth.
+- Built admin dashboards for the platform's different admin roles
+- Developed a **TypeScript migration tool** that moves regional administrative data between databases
+- Set up server monitoring with Prometheus and Grafana
