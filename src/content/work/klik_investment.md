@@ -1,5 +1,5 @@
 ---
-company: "Klik Investment PLC"
+company: "klik Investment PLC"
 companyWebsite: "https://klik.et"
 role: "Backend Engineer"
 description: "Building and maintaining the backend infrastructure for a multi-platform delivery service serving Addis Ababa."
@@ -7,7 +7,7 @@ dateStart: "Jul 2025"
 dateEnd: "Present"
 ---
 
-After graduating, I joined Klik. I lead backend development for [klik.et](https://klik.et), a delivery platform serving customers across Addis Ababa through mobile apps and web portals.
+After graduating, I joined klik. I lead backend development for [klik.et](https://klik.et), a delivery platform serving customers across Addis Ababa through mobile apps and web portals.
 
 **Architecture & Scale:**
 
